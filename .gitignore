@@ -1,0 +1,24 @@
+# Operative System files
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Generated zip packages and Chrome extension builds
+*.zip
+*.crx
+*.pem
+FantaCheck_v1.0.zip
+FantaAuction_v1.0.zip
+FantaCheck.zip
+
+# Personal Excel/CSV data files
+Quotazioni.xlsx
+*.xlsx
+*.csv
+
+# Editor & IDE configs
+.vscode/
+.idea/
+.gemini/

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FantaCheck Manager</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="../lib/xlsx.full.min.js"></script>
+</head>
+
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-box">
+        <span class="logo-icon">⚽</span>
+        <div>
+          <h1>FantaCheck</h1>
+          <p class="subtitle">Pannello fisso</p>
+        </div>
+      </div>
+      <div class="version-badge">v2.0</div>
+    </header>
+
+    <!-- Upload Area -->
+    <section class="upload-section">
+      <div class="drop-zone" id="dropZone">
+        <div class="upload-icon">📊</div>
+        <p class="drop-title">Carica Listone (Excel / CSV)</p>
+        <a href="https://www.fantacalcio.it/quotazioni-fantacalcio">Scarica l'excel da qui</a>
+        <p class="drop-sub">Supporta .xlsx, .xls e .csv (es. Svincolati)</p>
+        <label for="excelInput" class="btn btn-primary">
+          <span>📁 Sfoglia File</span>
+          <input type="file" id="excelInput" accept=".xlsx, .xls, .csv" hidden>
+        </label>
+      </div>
+    </section>
+
+    <!-- Status Card -->
+    <section class="status-card" id="statusCard">
+      <div class="status-header">
+        <span class="status-indicator" id="statusDot"></span>
+        <span id="statusText">Nessun listone caricato</span>
+      </div>
+      <div class="counters-grid" id="countersGrid" style="display: none;">
+        <div class="counter-item">
+          <span class="count-val" id="totalCount">0</span>
+          <span class="count-label">Totali</span>
+        </div>
+        <div class="counter-item count-avail">
+          <span class="count-val" id="availCount">0</span>
+          <span class="count-label">Liberi</span>
+        </div>
+        <div class="counter-item count-taken">
+          <span class="count-val" id="takenCount">0</span>
+          <span class="count-label">Presi</span>
+        </div>
+        <div class="counter-item count-spent">
+          <span class="count-val" id="spentCount">0 cr</span>
+          <span class="count-label">Spesi</span>
+        </div>
+        <div class="counter-item count-rem">
+          <span class="count-val" id="remCount">500 cr</span>
+          <span class="count-label">Rimanenti</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Impostazioni Widget Fluttuante -->
+    <section class="settings-section">
+      <h2 class="section-title">⚙️ Impostazioni & Budget</h2>
+
+      <!-- Toggle Attivazione Budget -->
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">Gestione Budget & Crediti</span>
+          <span class="toggle-desc">Chiedi costo acquisto e traccia i crediti</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleBudget">
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <!-- Budget Iniziale (visibile solo se toggleBudget è attivo) -->
+      <div class="setting-row" id="rowInputBudget" style="display: none;">
+        <span class="setting-label">Budget Iniziale (cr)</span>
+        <div class="input-budget-wrap">
+          <input type="number" id="inputBudget" min="1" max="10000" value="500" class="input-budget">
+        </div>
+      </div>
+
+      <!-- Dimensione Testo Widget -->
+      <div class="setting-row">
+        <span class="setting-label">Dimensione Testo</span>
+        <div class="btn-toggle-group">
+          <button class="btn-opt" data-font="small">Piccolo</button>
+          <button class="btn-opt active" data-font="medium">Medio</button>
+          <button class="btn-opt" data-font="large">Grande</button>
+        </div>
+      </div>
+
+      <!-- Tema Grafico Widget -->
+      <div class="setting-row">
+        <span class="setting-label">Tema Grafico</span>
+        <div class="btn-toggle-group">
+          <button class="btn-opt active" data-theme="dark">Scuro 🌙</button>
+          <button class="btn-opt" data-theme="light">Bianco ☀️</button>
+          <button class="btn-opt" data-theme="cyber">Cyber ⚡</button>
+          <button class="btn-opt" data-theme="gold">Oro 🏆</button>
+        </div>
+      </div>
+
+      <!-- Visibilità Widget -->
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">Mostra Widget sulle Pagine</span>
+          <span class="toggle-desc">Attiva/disattiva il widget fluttuante</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleWidget" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <!-- Ambito Visibilità (Tutte le schede vs Solo questa scheda) -->
+      <div class="setting-row">
+        <span class="setting-label">Ambito Visibilità</span>
+        <div class="btn-toggle-group">
+          <button class="btn-opt active" data-scope="all">Tutte le schede 🌐</button>
+          <button class="btn-opt" data-scope="current">Solo questa scheda 🎯</button>
+        </div>
+      </div>
+
+      <!-- Reset Posizione -->
+      <div class="action-row">
+        <button id="btnResetPos" class="btn btn-secondary w-100">
+          📍 Ripristina Posizione Widget
+        </button>
+      </div>
+    </section>
+
+    <!-- Gestione Dati -->
+    <section class="controls-section">
+      <h2 class="section-title">📂 Gestione Listone</h2>
+      <div class="btn-group">
+        <button id="btnDownloadSample" class="btn btn-secondary">
+          📥 Scarica Esempio
+        </button>
+        <button id="btnClearData" class="btn btn-danger">
+          🗑️ Svuota Listone
+        </button>
+      </div>
+    </section>
+
+    <!-- Anteprima -->
+    <section class="preview-section" id="previewSection" style="display: none;">
+      <h2 class="section-title">📋 Anteprima Giocatori</h2>
+      <div class="table-wrapper">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>R</th>
+              <th>Nome</th>
+              <th>Squadra</th>
+              <th>Qt</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody">
+            <!-- Popolato via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>FantaCheck &bull; Pannello di controllo</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
