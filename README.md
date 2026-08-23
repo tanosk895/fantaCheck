@@ -1,8 +1,33 @@
 # ⚽ FantaCheck - L'Estensione Chrome Definitiva per l'Asta del Fantacalcio 🏆
 
+<div align="center">
+  <img src="docs/images/widget_preview.png" alt="FantaCheck Floating Widget Preview" width="400"/>
+</div>
+
 Benvenuto in **FantaCheck**, lo strumento indispensabile per dominare l'Asta del Fantacalcio (sia per leghe **Classic** che **Mantra**)! 🚀
 
 Stanco di fare alt-tab tra decine di fogli Excel, PDF e il sito della tua lega mentre l'ansia sale? **FantaCheck** inietta un widget **fluttuante, ultra-ridimensionabile e intelligente** direttamente sulle schede del tuo browser web!
+
+---
+
+## 📸 Anteprima Reale Interfaccia
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <b>🖥️ Widget Fluttuante (Iniettato nelle Pagine Web)</b><br/><br/>
+        <img src="docs/images/widget_preview.png" alt="FantaCheck Floating Widget Real Interface" width="340"/><br/>
+        <i>Widget trascinabile con filtri Mantra, budget e lista giocatori reale</i>
+      </td>
+      <td align="center" width="50%">
+        <b>⚙️ Pannello di Controllo & Gestione Listone</b><br/><br/>
+        <img src="docs/images/popup_preview.png" alt="FantaCheck Popup Manager Real Interface" width="340"/><br/>
+        <i>Pannello di configurazione, caricamento Excel/CSV ed esportazione</i>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
@@ -72,6 +97,18 @@ Condividi subito la tua squadra o salvala nei tuoi archivi a fine asta:
 
 ---
 
+## 📋 TO-DO & Roadmap Sviluppo
+
+- [ ] 🌐 **Testare su altri browser**: Verificare la compatibilità su **Mozilla Firefox**, **Microsoft Edge**, **Brave** e **Opera**.
+- [ ] 🔗 **Download Automatico Listone**: Permettere l'importazione automatica delle quotazioni ufficiali tramite URL o API senza dover scaricare il file Excel manualmente.
+- [ ] ⌨️ **Scorciatoie da Tastiera (Shortcuts)**: Aggiungere hotkey globali (es. `Ctrl + Shift + F`) per mostrare/nascondere il widget o per attivare la ricerca rapida.
+- [ ] ☁️ **Sincronizzazione Cloud**: Integrare `chrome.storage.sync` per sincronizzare la rosa e le impostazioni su più dispositivi legati allo stesso account Google.
+- [ ] ⏱️ **Timer Asta Live integrato**: Aggiungere un piccolo cronometro per conteggiare i secondi di decisione o chiamata durante l'asta.
+- [ ] 📊 **Statistiche Avanzate Rosa**: Aggiungere grafici e riepiloghi visuali sulla distribuzione del budget per reparto e sulla spesa media per calciatore.
+
+> 💡 *Hai altre idee o funzionalità da proporre? Mandami una Pull Request!* 🚀
+---
+
 ## 📥 Da dove scaricare il Listone?
 
 L'estensione accetta i file `.xlsx` o `.csv` ufficiali del Fantacalcio (con colonne `R`, `RM`, `Nome`, `Squadra`, `Qt.A`).
@@ -86,7 +123,7 @@ Scarica l'ultimo listone aggiornato direttamente da:
 1. Scarica la cartella del progetto sul tuo PC.
 2. Apri Google Chrome e naviga su `chrome://extensions/`.
 3. Attiva la **Modalità sviluppatore** (in alto a destra).
-4. Clicca su **Carica estensione non impacchettata** e seleziona la cartella del progetto.
+4. Clicca su **Carica estensione non impacchettata** e seleziona la cartella del progetto (oppure la cartella `dist/fantacheck` dopo la build).
 5. Apri il pannello fisso cliccando sull'icona in alto a destra per caricare il listone Excel e configurare le tue preferenze.
 
 ---
@@ -104,6 +141,6 @@ Se **FantaCheck** ti è stato utile per vincere l'asta o ti ha salvato la vita a
 
 👉 **Donazioni PayPal / Support**: Send a coffee via [PayPal.me](https://www.paypal.com/paypalme/tanosk8)
 
-**o scrivimi** `albanese.gaetano.1995@gmail.com`
+**o skrivimi** `albanese.gaetano.1995@gmail.com`
 
- Buon'Asta e che il +3 sia sempre con te! ⚽🔥
+Buon'Asta e che il +3 sia sempre con te! ⚽🔥

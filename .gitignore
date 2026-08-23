@@ -1,11 +1,26 @@
-# Operative System files
+# OS & System files
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Dependencies
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Generated zip packages and Chrome extension builds
+# Angular build & cache outputs
+dist/
+.angular/
+out-tsc/
+.tmp/
+
+# Scratch & temporary dev files
+scratch/
+image.png
+image-2.png
+
+# Generated zip packages & Chrome extension builds
 *.zip
 *.crx
 *.pem
@@ -17,8 +32,13 @@ FantaCheck.zip
 Quotazioni.xlsx
 *.xlsx
 *.csv
+!docs/**/*.png
+!docs/**/*.jpg
 
-# Editor & IDE configs
+# IDE & Editor configs
 .vscode/
 .idea/
 .gemini/
+.agents/
+*.swp
+*.swo

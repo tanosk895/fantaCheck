@@ -625,10 +625,13 @@
         background: rgba(0,0,0,0.75) !important;
         backdrop-filter: blur(2px) !important;
         z-index: 100 !important;
-        display: flex !important;
+        display: none !important;
         align-items: center !important;
         justify-content: center !important;
         padding: 12px !important;
+      }
+      #fanta-auction-root .fa-modal-overlay.fa-show {
+        display: flex !important;
       }
       #fanta-auction-root .fa-modal-box {
         background: var(--fa-card-bg) !important;
@@ -942,12 +945,18 @@
 
     function openExportModal(e) {
       if (e) e.stopPropagation();
-      if (exportModal) exportModal.style.display = 'flex';
+      if (exportModal) {
+        exportModal.classList.add('fa-show');
+        exportModal.style.setProperty('display', 'flex', 'important');
+      }
     }
 
     function closeExportModal(e) {
       if (e) e.stopPropagation();
-      if (exportModal) exportModal.style.display = 'none';
+      if (exportModal) {
+        exportModal.classList.remove('fa-show');
+        exportModal.style.setProperty('display', 'none', 'important');
+      }
     }
 
     if (exportBtn) exportBtn.addEventListener('click', openExportModal);
@@ -1435,7 +1444,10 @@
       navigator.clipboard.writeText(text).then(() => {
         showToast("✅ Rosa copiata per WhatsApp!");
         const modal = widgetEl.querySelector('#fa-export-modal');
-        if (modal) modal.style.display = 'none';
+        if (modal) {
+          modal.classList.remove('fa-show');
+          modal.style.setProperty('display', 'none', 'important');
+        }
       }).catch(() => {
         fallbackCopyWidget(text);
       });
@@ -1455,7 +1467,10 @@
       document.execCommand('copy');
       showToast("✅ Rosa copiata per WhatsApp!");
       const modal = widgetEl.querySelector('#fa-export-modal');
-      if (modal) modal.style.display = 'none';
+      if (modal) {
+        modal.classList.remove('fa-show');
+        modal.style.setProperty('display', 'none', 'important');
+      }
     } catch (e) {
       showToast("⚠️ Errore durante la copia!");
     }
@@ -1504,7 +1519,10 @@
 
     showToast("📄 File CSV scaricato!");
     const modal = widgetEl.querySelector('#fa-export-modal');
-    if (modal) modal.style.display = 'none';
+    if (modal) {
+      modal.classList.remove('fa-show');
+      modal.style.setProperty('display', 'none', 'important');
+    }
   }
 
   function esc(s) {
