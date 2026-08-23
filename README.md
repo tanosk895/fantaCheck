@@ -4,26 +4,27 @@
   <img src="docs/images/widget_preview.png" alt="FantaCheck Floating Widget Preview" width="400"/>
 </div>
 
-Benvenuto in **FantaCheck**, lo strumento indispensabile per dominare l'Asta del Fantacalcio (sia per leghe **Classic** che **Mantra**)! 🚀
+### 💡 Cos'è FantaCheck?
+**FantaCheck** è un'**estensione gratuita per Google Chrome** (e per browser compatibili come Microsoft Edge e Brave) pensata per aiutarti durante l'Asta del Fantacalcio (sia **Classic** che **Mantra**).
 
-Stanco di fare alt-tab tra decine di fogli Excel, PDF e il sito della tua lega mentre l'ansia sale? **FantaCheck** inietta un widget **fluttuante, ultra-ridimensionabile e intelligente** direttamente sulle schede del tuo browser web!
+> 📌 *Un'estensione per browser è un piccolo componente aggiuntivo che crea un comodo widget fluttuante sopra le pagine web che stai visitando. In questo modo puoi cercare i calciatori, segnare chi hai acquistato e controllare il tuo budget rimanente senza dover mai cambiare scheda o aprire fogli Excel esterni!*
 
 ---
 
-## 📸 Anteprima Reale Interfaccia
+## 📸 Anteprima Interfaccia
 
 <div align="center">
   <table>
     <tr>
       <td align="center" width="50%">
-        <b>🖥️ Widget Fluttuante (Iniettato nelle Pagine Web)</b><br/><br/>
+        <b>🖥️ Widget Fluttuante (Sullo Schermo)</b><br/><br/>
         <img src="docs/images/widget_preview.png" alt="FantaCheck Floating Widget Real Interface" width="340"/><br/>
-        <i>Widget trascinabile con filtri Mantra, budget e lista giocatori reale</i>
+        <i>Widget trascinabile con filtri Mantra, budget e lista giocatori in tempo reale</i>
       </td>
       <td align="center" width="50%">
-        <b>⚙️ Pannello di Controllo & Gestione Listone</b><br/><br/>
+        <b>⚙️ Pannello di Controllo (Icona in alto su Chrome)</b><br/><br/>
         <img src="docs/images/popup_preview.png" alt="FantaCheck Popup Manager Real Interface" width="340"/><br/>
-        <i>Pannello di configurazione, caricamento Excel/CSV ed esportazione</i>
+        <i>Pannello per caricare l'Excel delle quotazioni, impostare il budget ed esportare</i>
       </td>
     </tr>
   </table>
@@ -31,116 +32,92 @@ Stanco di fare alt-tab tra decine di fogli Excel, PDF e il sito della tua lega m
 
 ---
 
-## ✨ Caratteristiche & Funzionalità Dettagliate
+## 🚀 Guida Rapida all'Uso (in 3 semplici passaggi)
 
-### 📌 1. Widget Fluttuante & Ridimensionabile Multi-Lato
-- **Sempre in Primo Piano**: Trascina il widget in qualsiasi punto dello schermo prendendolo dall'intestazione.
-- **Ridimensionamento a 360°**: Ridimensionalo da **qualsiasi lato o angolo** per adattare la lista alla tua risoluzione:
-  - ▬ **Bordo inferiore**: Allunga o accorcia la lista in verticale.
-  - ▏ / ▕ **Bordi laterali (sinistra e destra)**: Allarga o restringi il widget a piacere.
-  - ◤ / ◥ **Angoli inferiori**: Ridimensiona in diagonale con un solo movimento.
-- **Minimizzabile**: Clicca su `−` per contrarre il widget in un piccolo badge compatto e riaprirlo quando serve.
+1. 📥 **Scarica le quotazioni**: Scarica il file Excel o CSV aggiornato direttamente da [Fantacalcio.it - Quotazioni ufficiali](https://www.fantacalcio.it/quotazioni-fantacalcio).
+2. 📂 **Carica il Listone**: Clicca sull'icona di **FantaCheck** in alto a destra nel tuo browser Chrome e trascina dentro il file appena scaricato.
+3. ⚽ **Vivi l'Asta senza stress**: Apri la pagina della tua lega o qualsiasi sito web: il widget apparirà sullo schermo, pronto per permetterti di cercare calciatori, tracciare i crediti spesi ed esportare la rosa finale per WhatsApp o Excel!
 
 ---
+
+## ✨ Caratteristiche & Funzionalità
+
+### 📌 1. Widget Fluttuante & Ridimensionabile
+- **Sempre in Primo Piano**: Trascina il widget in qualsiasi punto dello schermo prendendolo dall'intestazione.
+- **Ridimensionamento a 360°**: Allunga, allarga o riduci la finestra trascinando i bordi o gli angoli in basso.
+- **Minimizzabile**: Clicca sul pulsante `−` per ridurre il widget a un'icona compatto quando non ti serve.
 
 ### 🎭 2. Supporto Mantra Avanzato & Ruoli Multipli (RM)
-- **Badge Multi-Ruolo**: Gestisce nativamente i calciatori con più ruoli Mantra (es. *Kalulu `Dd;Dc`*, *Dimarco `E;W`*, *Zaccagni `W;A`*), mostrando badge distinti e con codice colore dedicato per ciascun ruolo.
-- **Filtri RM a Selezione Multipla**: Clicca su più ruoli Mantra contemporaneamente (es. seleziona insieme **`Dd`** e **`Dc`** per filtrare solo i terzini destri e i difensori centrali).
-- **Contatori per Ruolo in Tempo Reale**: Ogni chip di ruolo mostra quanti calciatori liberi rimangono per quella specifica posizione (es. `Por (12)`, `Pc (28)`).
+- **Badge Multi-Ruolo**: Mostra tutti i ruoli Mantra di ciascun calciatore (es. *Kalulu `Dd;Dc`*, *Dimarco `E;W`*).
+- **Filtri Multi-Ruolo**: Clicca su più ruoli contemporaneamente per filtrare al volo solo i reparti che stai cercando.
 - **Codice Colore Ufficiale Mantra**:
-  - 🟠 **Por**: Arancione / Giallo
-  - 🟢 **Dd, Ds, Dc**: Verde
-  - 🔵 **E, M, C**: Blu
-  - 🟣 **T, W**: Viola
-  - 🔴 **A, Pc**: Rosso
-
----
+  - 🟠 **Por**: Portieri (Arancione)
+  - 🟢 **Dd, Ds, Dc**: Difensori (Verde)
+  - 🔵 **E, M, C**: Centrocampisti/Mediani (Blu)
+  - 🟣 **T, W**: Trequartisti/Ali (Viola)
+  - 🔴 **A, Pc**: Attaccanti/Punte (Rosso)
 
 ### 💰 3. Gestione Budget & Crediti (Opzionale)
-- **Attivazione Facoltativa**: Abilitala dal pannello di controllo fisso solo se desideri tracciare i crediti spesi (di default rimane disattivata per la massima velocità a 1-click).
-- **Budget Iniziale Personalizzabile**: Imposta il budget della tua lega (es. `500` cr, `1000` cr).
-- **Prezzo d'Acquisto Reale**: Quando clicchi su **PRENDI**, un prompt ti chiede a quali crediti ti sei aggiudicato il calciatore (propone la quotazione di partenza).
-- **Tracciamento Rimanenti & Spesi**:
-  - Il widget mostra la pillola dei **crediti rimanenti** in alto (che diventa rossa se scendi sotto i 50 cr).
-  - Nel pannello fisso trovi i contatori dettagliati **Spesi** e **Rimanenti**.
-  - Ogni giocatore preso mostra il badge con il suo prezzo reale (es. `💰 25 cr`).
-- **Rimborso Automatico**: Se deselezioni un giocatore, i suoi crediti vengono automaticamente restituiti al tuo budget.
+- **Crediti Rimanenti**: Imposta il budget della tua lega (es. 500 crediti). Quando clicchi su **PRENDI**, inserisci il prezzo d'acquisto per aggiornare istantaneamente il saldo rimanente.
+- **Rimborso Automatico**: Se deselezioni un giocatore, i crediti tornano automaticamente disponibili nel tuo budget.
+
+### 🎯 4. Flessibilità Visiva & Temi
+- **Ambito Visibilità**: Scegli se mostrare il widget su tutte le schede aperte o solo su una specifica pagina (es. solo sul sito della tua lega).
+- **Temi Visivi**: Scegli tra *Scuro 🌙*, *Bianco ☀️*, *Cyber Neon ⚡* e *Oro 🏆*.
+
+### 📤 5. Esportazione della Rosa (WhatsApp, Excel, CSV)
+- 💬 **Copia per WhatsApp**: Genera un messaggio formattato con emoji e prezzi divisi per reparto pronto da incollare nelle tue chat.
+- 📊 **Excel / CSV**: Scarica un foglio di calcolo completo con tutti i calciatori acquistati.
 
 ---
 
-### 🎯 4. Ambito Visibilità Flessibile
-Scegli dal pannello di controllo dove mostrare il widget:
-- 🌐 **Tutte le schede**: Il widget è visibile su qualsiasi pagina o scheda del browser.
-- 🎯 **Solo questa scheda**: Il widget viene ancorato alla scheda corrente (es. solo su `leghe.fantacalcio.it`), rimanendo nascosto su tutte le altre schede aperte.
+## 🛠️ Come Installare l'Estensione su Google Chrome
+
+Segui questi semplici passaggi per installare FantaCheck sul tuo browser:
+
+1. **Scarica il progetto**: Scarica ed estrai il file `.zip` dell'estensione sul tuo computer.
+2. **Apri la pagina Estensioni**:
+   - Apri Google Chrome.
+   - Nella barra degli indirizzi in alto, digita `chrome://extensions` e premi Invio (oppure clicca sui tre puntini in alto a destra ➔ **Altri strumenti** ➔ **Estensioni**).
+3. **Attiva la Modalità Sviluppatore**:
+   - In alto a destra nella pagina delle estensioni, attiva l'interruttore **"Modalità sviluppatore"**.
+4. **Carica l'estensione**:
+   - Clicca sul pulsante **"Carica estensione non impacchettata"** (*Load unpacked*) in alto a sinistra.
+   - Seleziona la cartella **`dist/fantacheck`** (oppure la cartella principale del progetto dove risiede il file `manifest.json`).
+5. **Pronto all'uso!**:
+   - L'icona di **FantaCheck** apparirà nella barra delle estensioni di Chrome (in alto a destra). Fai click sull'icona della tessera del puzzle se desideri fissare l'icona in alto!
 
 ---
 
-### ⚡ 5. Ricerca Rapida & Filtri Stato
-- **Ricerca Istantanea**: Filtra in tempo reale per Nome calciatore, Squadra o Ruolo Mantra (`Pc`, `Ds`, ecc.).
-- **Filtri Stato**: Separa al volo i giocatori *Disponibili*, *Presi* o visualizza la lista *Tutti*.
+## 📋 Roadmap & Sviluppi Futuri (TO-DO)
 
----
-
-### 🎨 6. Temi Visivi & Font Custom
-Personalizza l'aspetto del widget per non affaticare la vista:
-- **Temi**: *Dark Mode* 🌙, *Light Mode* ☀️, *Cyber Neon* ⚡, *Gold Premium* 🏆.
-- **Dimensione Testo**: *Piccolo*, *Medio*, *Grande*.
-
----
-
-### 📤 7. Esportazione della Rosa (Excel, CSV & WhatsApp)
-Condividi subito la tua squadra o salvala nei tuoi archivi a fine asta:
-- 💬 **Copia per WhatsApp / Telegram**: Formatta istantaneamente la rosa con emoji divise per ruolo (🧤 Portieri, 🛡️ Difensori, ⚙️ Centrocampisti, ⚽ Attaccanti), prezzi pagati e riepilogo del budget.
-- 📊 **Esporta in Excel (`.xlsx`)**: Genera un foglio di calcolo con tutti i dati dei giocatori acquistati.
-- 📄 **Esporta in CSV (`.csv`)**: File universale UTF-8 BOM compatibile con qualsiasi software.
-- ⚡ **Accessibile Ovunque**: Esporta sia dal **Pannello fisso (Popup)** che direttamente dal **Widget fluttuante** sullo schermo con il pulsante dedicato `📤 Esporta Rosa`.
-
----
-
-## 📋 TO-DO & Roadmap Sviluppo
-
-- [ ] 🌐 **Testare su altri browser**: Verificare la compatibilità su **Mozilla Firefox**, **Microsoft Edge**, **Brave** e **Opera**.
-- [ ] 🔗 **Download Automatico Listone**: Permettere l'importazione automatica delle quotazioni ufficiali tramite URL o API senza dover scaricare il file Excel manualmente.
-- [ ] ⌨️ **Scorciatoie da Tastiera (Shortcuts)**: Aggiungere hotkey globali (es. `Ctrl + Shift + F`) per mostrare/nascondere il widget o per attivare la ricerca rapida.
-- [ ] ☁️ **Sincronizzazione Cloud**: Integrare `chrome.storage.sync` per sincronizzare la rosa e le impostazioni su più dispositivi legati allo stesso account Google.
-- [ ] ⏱️ **Timer Asta Live integrato**: Aggiungere un piccolo cronometro per conteggiare i secondi di decisione o chiamata durante l'asta.
-- [ ] 📊 **Statistiche Avanzate Rosa**: Aggiungere grafici e riepiloghi visuali sulla distribuzione del budget per reparto e sulla spesa media per calciatore.
+- [ ] 🌐 **Testare su altri browser**: Verificare la compatibilità completa su **Mozilla Firefox**, **Microsoft Edge**, **Brave** e **Opera**.
+- [ ] 🔗 **Download Automatico Listone**: Consentire l'aggiornamento automatico delle quotazioni tramite link diretto senza scaricare l'Excel a mano.
+- [ ] ⌨️ **Scorciatoie da Tastiera**: Scorciatoie da tastiera (es. `Ctrl + Shift + F`) per aprire la ricerca rapida o nascondere il widget.
+- [ ] ☁️ **Sincronizzazione Cloud**: Salvare i dati dell'asta nel proprio account Google per ritrovarli su dispositivi diversi.
+- [ ] ⏱️ **Timer Asta Live**: Cronometro integrato per conteggiare i secondi durante la chiamata di un calciatore.
+- [ ] 📊 **Statistiche Avanzate**: Grafici di spesa media e analisi della distribuzione del budget per reparto.
 
 > 💡 *Hai altre idee o funzionalità da proporre? Mandami una Pull Request!* 🚀
----
-
-## 📥 Da dove scaricare il Listone?
-
-L'estensione accetta i file `.xlsx` o `.csv` ufficiali del Fantacalcio (con colonne `R`, `RM`, `Nome`, `Squadra`, `Qt.A`).
-
-Scarica l'ultimo listone aggiornato direttamente da:
-👉 **[Fantacalcio.it - Quotazioni ufficiali](https://www.fantacalcio.it/quotazioni-fantacalcio)**
 
 ---
 
-## 🛠️ Come Installare l'Estensione
+## 📦 Pacchettizzazione (Per gli Sviluppatori)
 
-1. Scarica la cartella del progetto sul tuo PC.
-2. Apri Google Chrome e naviga su `chrome://extensions/`.
-3. Attiva la **Modalità sviluppatore** (in alto a destra).
-4. Clicca su **Carica estensione non impacchettata** e seleziona la cartella del progetto (oppure la cartella `dist/fantacheck` dopo la build).
-5. Apri il pannello fisso cliccando sull'icona in alto a destra per caricare il listone Excel e configurare le tue preferenze.
-
----
-
-## 📦 Pacchettizzazione Rapida per la Distribuzione
-
-Per creare un archivio ZIP pronto da inviare ai tuoi amici o caricare sullo store:
-- Fai doppio click sul file **`pack.bat`** presente nella radice del progetto. Genererà automaticamente **`FantaCheck.zip`**.
+Se desideri generare l'archivio `.zip` compresso pronto per la distribuzione:
+- Esegui il file `pack.bat` presente nella radice del progetto oppure digita da terminale:
+  ```bash
+  npm run zip
+  ```
+  Verrà generato il file **`FantaCheck.zip`** (con percorsi POSIX compatibili con l'installer di Chrome).
 
 ---
 
 ## ☕ Supporta lo Sviluppo / Offrimi un Caffè!
 
-Se **FantaCheck** ti è stato utile per vincere l'asta o ti ha salvato la vita al Fantacalcio, puoi offrirmi un caffè! ❤️
+Se **FantaCheck** ti è stato utile per dominare l'asta del tuo Fantacalcio, puoi offrire un caffè al creatore! ❤️
 
-👉 **Donazioni PayPal / Support**: Send a coffee via [PayPal.me](https://www.paypal.com/paypalme/tanosk8)
+👉 **Donazioni PayPal**: [paypal.me/tanosk8](https://www.paypal.com/paypalme/tanosk8)  
+✉️ **Email / Contatti**: `albanese.gaetano.1995@gmail.com`
 
-**o skrivimi** `albanese.gaetano.1995@gmail.com`
-
-Buon'Asta e che il +3 sia sempre con te! ⚽🔥
+*Buon'Asta e che il +3 sia sempre con te!* ⚽🔥
