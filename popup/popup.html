@@ -28,7 +28,9 @@
       <div class="drop-zone" id="dropZone">
         <div class="upload-icon">📊</div>
         <p class="drop-title">Carica Listone (Excel / CSV)</p>
-        <a href="https://www.fantacalcio.it/quotazioni-fantacalcio">Scarica l'excel da qui</a>
+        <a href="https://www.fantacalcio.it/quotazioni-fantacalcio" target="_blank" rel="noopener noreferrer" class="link-download-excel">
+          🔗 Scarica Listone da Fantacalcio.it
+        </a>
         <p class="drop-sub">Supporta .xlsx, .xls e .csv (es. Svincolati)</p>
         <label for="excelInput" class="btn btn-primary">
           <span>📁 Sfoglia File</span>
@@ -138,6 +140,27 @@
         <button id="btnResetPos" class="btn btn-secondary w-100">
           📍 Ripristina Posizione Widget
         </button>
+      </div>
+    </section>
+
+    <!-- Esporta Rosa -->
+    <section class="export-section" id="exportSection">
+      <h2 class="section-title">📤 Esporta la Mia Rosa</h2>
+      <div class="export-btn-grid">
+        <button id="btnExportWhatsApp" class="btn btn-whatsapp" title="Copia testo formattato per WhatsApp o Telegram">
+          <span>💬 Copia per WhatsApp</span>
+        </button>
+        <div class="export-files-group">
+          <button id="btnExportExcel" class="btn btn-excel" title="Scarica foglio Excel (.xlsx)">
+            <span>📊 Excel (.xlsx)</span>
+          </button>
+          <button id="btnExportCSV" class="btn btn-csv" title="Scarica file CSV (.csv)">
+            <span>📄 CSV (.csv)</span>
+          </button>
+        </div>
+      </div>
+      <div id="exportToast" class="export-toast" style="display: none;">
+        <span>✅ Rosa copiata negli appunti!</span>
       </div>
     </section>
 

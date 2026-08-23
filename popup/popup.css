@@ -127,6 +127,30 @@ h1 {
   color: var(--text-muted);
 }
 
+.link-download-excel {
+  color: var(--accent-emerald);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.link-download-excel:hover {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: var(--accent-emerald);
+  text-decoration: underline;
+  transform: translateY(-1px);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -384,6 +408,84 @@ input:checked + .slider:before {
 
 .action-row {
   margin-top: 2px;
+}
+
+/* Export Section */
+.export-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.export-btn-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.export-files-group {
+  display: flex;
+  gap: 6px;
+}
+
+.export-files-group .btn {
+  flex: 1;
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
+  border: 1px solid #25D366;
+}
+
+.btn-whatsapp:hover {
+  background: linear-gradient(135deg, #1EBE5D 0%, #075E54 100%);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+.btn-excel {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent-emerald);
+  border: 1px solid var(--accent-emerald);
+}
+
+.btn-excel:hover {
+  background: var(--accent-emerald);
+  color: #000;
+}
+
+.btn-csv {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue);
+}
+
+.btn-csv:hover {
+  background: var(--accent-blue);
+  color: #FFFFFF;
+}
+
+.export-toast {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--accent-emerald);
+  color: var(--accent-emerald);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  animation: faToastFadeIn 0.2s ease-in-out;
+}
+
+@keyframes faToastFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Controls Section */

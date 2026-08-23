@@ -599,6 +599,126 @@
         color: var(--fa-text-muted) !important;
         flex-shrink: 0 !important;
       }
+      #fanta-auction-root .fa-btn-export-text {
+        all: unset !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+        cursor: pointer !important;
+        font-weight: 700 !important;
+        color: var(--fa-accent) !important;
+        padding: 1px 4px !important;
+        border-radius: 3px !important;
+        transition: background 0.15s !important;
+      }
+      #fanta-auction-root .fa-btn-export-text:hover {
+        background: rgba(16,185,129,0.15) !important;
+      }
+
+      /* MODALE ESPORTAZIONE */
+      #fanta-auction-root .fa-modal-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0,0,0,0.75) !important;
+        backdrop-filter: blur(2px) !important;
+        z-index: 100 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+      }
+      #fanta-auction-root .fa-modal-box {
+        background: var(--fa-card-bg) !important;
+        border: 1px solid var(--fa-border) !important;
+        border-radius: 8px !important;
+        width: 100% !important;
+        max-width: 250px !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.8) !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #fanta-auction-root .fa-modal-header {
+        background: var(--fa-header-bg) !important;
+        padding: 6px 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        font-weight: 700 !important;
+        font-size: 0.95em !important;
+        border-bottom: 1px solid var(--fa-border) !important;
+      }
+      #fanta-auction-root .fa-modal-body {
+        padding: 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+      #fanta-auction-root .fa-modal-desc {
+        font-size: 0.85em !important;
+        color: var(--fa-text-muted) !important;
+        line-height: 1.3 !important;
+      }
+      #fanta-auction-root .fa-modal-btn {
+        all: unset !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        padding: 7px 10px !important;
+        border-radius: 6px !important;
+        font-weight: 700 !important;
+        font-size: 0.9em !important;
+        cursor: pointer !important;
+        text-align: center !important;
+        transition: transform 0.1s, opacity 0.15s !important;
+      }
+      #fanta-auction-root .fa-modal-btn:active {
+        transform: scale(0.97) !important;
+      }
+      #fanta-auction-root .fa-modal-btn-wa {
+        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3) !important;
+      }
+      #fanta-auction-root .fa-modal-btn-wa:hover {
+        opacity: 0.9 !important;
+      }
+      #fanta-auction-root .fa-modal-btn-csv {
+        background: rgba(59, 130, 246, 0.2) !important;
+        color: #3B82F6 !important;
+        border: 1px solid #3B82F6 !important;
+      }
+      #fanta-auction-root .fa-modal-btn-csv:hover {
+        background: #3B82F6 !important;
+        color: #FFFFFF !important;
+      }
+
+      /* TOAST NOTIFICATION */
+      #fanta-auction-root .fa-toast {
+        position: absolute !important;
+        bottom: 30px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        background: rgba(16, 185, 129, 0.95) !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+        font-size: 0.82em !important;
+        padding: 5px 10px !important;
+        border-radius: 6px !important;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.5) !important;
+        z-index: 200 !important;
+        pointer-events: none !important;
+        white-space: nowrap !important;
+        animation: faToastIn 0.2s ease-in-out !important;
+      }
+      @keyframes faToastIn {
+        from { opacity: 0; transform: translate(-50%, 5px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
     `;
     (document.head || document.documentElement).appendChild(styleEl);
   }
@@ -686,6 +806,7 @@
           </div>
         </div>
         <div class="fa-header-actions">
+          <button class="fa-btn-icon" id="fa-export-btn" title="Esporta la Mia Rosa">&#x1F4E4;</button>
           <button class="fa-btn-icon" id="fa-minimize" title="Minimizza">&#8722;</button>
           <button class="fa-btn-icon fa-btn-close" id="fa-close" title="Chiudi">&times;</button>
         </div>
@@ -708,9 +829,31 @@
         <div class="fa-list" id="fa-list"></div>
       </div>
 
-      <div class="fa-footer" style="background:rgba(0,0,0,0.2)!important;padding:3px 8px!important;border-top:1px solid var(--fa-border)!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;font-size:0.75em!important;color:var(--fa-text-muted)!important;flex-shrink:0!important;">
+      <div class="fa-footer">
+        <button class="fa-btn-export-text" id="fa-export-footer-btn" title="Esporta o copia la rosa per WhatsApp/CSV">&#x1F4E4; Esporta Rosa</button>
         <span id="fa-total">0 Giocatori</span>
       </div>
+
+      <!-- Modale Esportazione Rosa -->
+      <div class="fa-modal-overlay" id="fa-export-modal" style="display:none;">
+        <div class="fa-modal-box">
+          <div class="fa-modal-header">
+            <span>&#x1F4E4; Esporta la Mia Rosa</span>
+            <button class="fa-btn-icon" id="fa-export-modal-close" title="Chiudi">&times;</button>
+          </div>
+          <div class="fa-modal-body">
+            <p class="fa-modal-desc">Condividi la rosa dei giocatori presi con i tuoi amici o scaricala:</p>
+            <button class="fa-modal-btn fa-modal-btn-wa" id="fa-btn-wa">
+              <span>&#x1F4AC; Copia per WhatsApp</span>
+            </button>
+            <button class="fa-modal-btn fa-modal-btn-csv" id="fa-btn-csv">
+              <span>&#x1F4C4; Scarica File CSV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="fa-toast" id="fa-toast" style="display:none;"></div>
+
       <div class="fa-resize-handle" id="fa-resize-handle" title="Trascina per allungare (basso)"></div>
       <div class="fa-resize-left" id="fa-resize-left" title="Trascina per allargare (sinistra)"></div>
       <div class="fa-resize-right" id="fa-resize-right" title="Trascina per allargare (destra)"></div>
@@ -789,6 +932,50 @@
       chrome.storage.local.set({ widgetVisible: false });
     });
 
+    // ─── Modale Esportazione Rosa ───
+    const exportBtn = widgetEl.querySelector('#fa-export-btn');
+    const exportFooterBtn = widgetEl.querySelector('#fa-export-footer-btn');
+    const exportModal = widgetEl.querySelector('#fa-export-modal');
+    const exportModalClose = widgetEl.querySelector('#fa-export-modal-close');
+    const btnWa = widgetEl.querySelector('#fa-btn-wa');
+    const btnCsv = widgetEl.querySelector('#fa-btn-csv');
+
+    function openExportModal(e) {
+      if (e) e.stopPropagation();
+      if (exportModal) exportModal.style.display = 'flex';
+    }
+
+    function closeExportModal(e) {
+      if (e) e.stopPropagation();
+      if (exportModal) exportModal.style.display = 'none';
+    }
+
+    if (exportBtn) exportBtn.addEventListener('click', openExportModal);
+    if (exportFooterBtn) exportFooterBtn.addEventListener('click', openExportModal);
+    if (exportModalClose) exportModalClose.addEventListener('click', closeExportModal);
+
+    if (exportModal) {
+      exportModal.addEventListener('click', (e) => {
+        if (e.target === exportModal) closeExportModal(e);
+      });
+    }
+
+    if (btnWa) {
+      btnWa.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const taken = playersData.filter(p => p.taken);
+        exportWhatsAppContent(taken, settings);
+      });
+    }
+
+    if (btnCsv) {
+      btnCsv.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const taken = playersData.filter(p => p.taken);
+        exportCSVContent(taken, settings);
+      });
+    }
+
     const searchInput = widgetEl.querySelector('#fa-search');
     const clearBtn = widgetEl.querySelector('#fa-search-clear');
 
@@ -804,8 +991,6 @@
       clearBtn.style.display = 'none';
       renderList();
     });
-
-
 
     widgetEl.querySelectorAll('.fa-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -1186,6 +1371,140 @@
       }
       chrome.storage.local.set({ playersData }, () => render());
     }
+  }
+
+  function showToast(msg) {
+    if (!widgetEl) return;
+    const toast = widgetEl.querySelector('#fa-toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(() => {
+      toast.style.display = 'none';
+    }, 2500);
+  }
+
+  function generateWhatsAppText(takenPlayers, settings) {
+    if (!takenPlayers || takenPlayers.length === 0) return "";
+
+    const roleOrder = ['P', 'D', 'C', 'A'];
+    const roleNames = {
+      P: '🧤 PORTIERI',
+      D: '🛡️ DIFENSORI',
+      C: '⚙️ CENTROCAMPISTI',
+      A: '⚽ ATTACCANTI'
+    };
+
+    const isBudgetOn = settings && settings.enableBudget === true;
+    const initialBudget = (settings && settings.budget) || 500;
+    const totalSpent = takenPlayers.reduce((sum, p) => sum + (parseInt(p.price) || 0), 0);
+    const remaining = initialBudget - totalSpent;
+
+    let text = `🏆 *LA MIA ROSA - FANTACALCIO* 🏆\n`;
+    text += `👥 Giocatori acquistati: ${takenPlayers.length}\n`;
+    if (isBudgetOn) {
+      text += `💰 Budget: ${initialBudget} cr | 💸 Spesi: ${totalSpent} cr | 🟢 Rimanenti: ${remaining} cr\n`;
+    }
+    text += `────────────────────\n`;
+
+    roleOrder.forEach(r => {
+      const playersInRole = takenPlayers.filter(p => p.ruolo === r);
+      if (playersInRole.length > 0) {
+        text += `\n${roleNames[r]} (${playersInRole.length}):\n`;
+        playersInRole.forEach(p => {
+          const rmText = p.rm ? ` [${p.rm}]` : '';
+          const priceText = isBudgetOn && p.price ? ` - *${p.price} cr*` : ` - (Qt. ${p.quotazione || 1})`;
+          text += `• *${p.nome}* (${p.squadra})${rmText}${priceText}\n`;
+        });
+      }
+    });
+
+    text += `\n────────────────────\n`;
+    text += `⚡ _Generato con FantaCheck_`;
+    return text;
+  }
+
+  function exportWhatsAppContent(takenPlayers, settings) {
+    if (!takenPlayers || takenPlayers.length === 0) {
+      showToast("⚠️ Nessun giocatore preso nella rosa!");
+      return;
+    }
+
+    const text = generateWhatsAppText(takenPlayers, settings);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("✅ Rosa copiata per WhatsApp!");
+        const modal = widgetEl.querySelector('#fa-export-modal');
+        if (modal) modal.style.display = 'none';
+      }).catch(() => {
+        fallbackCopyWidget(text);
+      });
+    } else {
+      fallbackCopyWidget(text);
+    }
+  }
+
+  function fallbackCopyWidget(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      showToast("✅ Rosa copiata per WhatsApp!");
+      const modal = widgetEl.querySelector('#fa-export-modal');
+      if (modal) modal.style.display = 'none';
+    } catch (e) {
+      showToast("⚠️ Errore durante la copia!");
+    }
+    document.body.removeChild(textarea);
+  }
+
+  function exportCSVContent(takenPlayers, settings) {
+    if (!takenPlayers || takenPlayers.length === 0) {
+      showToast("⚠️ Nessun giocatore preso nella rosa!");
+      return;
+    }
+
+    const roleOrder = { P: 1, D: 2, C: 3, A: 4 };
+    const sorted = [...takenPlayers].sort((a, b) => (roleOrder[a.ruolo] || 99) - (roleOrder[b.ruolo] || 99));
+    const isBudgetOn = settings && settings.enableBudget === true;
+
+    const headers = ["Ruolo", "Ruolo Mantra", "Nome", "Squadra", "Quotazione"];
+    if (isBudgetOn) headers.push("Prezzo Pagato (cr)");
+
+    const csvRows = [headers.join(";")];
+
+    sorted.forEach(p => {
+      const row = [
+        `"${(p.ruolo || "").replace(/"/g, '""')}"`,
+        `"${(p.rm || "").replace(/"/g, '""')}"`,
+        `"${(p.nome || "").replace(/"/g, '""')}"`,
+        `"${(p.squadra || "").replace(/"/g, '""')}"`,
+        p.quotazione || 1
+      ];
+      if (isBudgetOn) {
+        row.push(parseInt(p.price) || 0);
+      }
+      csvRows.push(row.join(";"));
+    });
+
+    const csvContent = "\uFEFF" + csvRows.join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "la_mia_rosa_fantacalcio.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    showToast("📄 File CSV scaricato!");
+    const modal = widgetEl.querySelector('#fa-export-modal');
+    if (modal) modal.style.display = 'none';
   }
 
   function esc(s) {

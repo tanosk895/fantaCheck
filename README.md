@@ -63,6 +63,15 @@ Personalizza l'aspetto del widget per non affaticare la vista:
 
 ---
 
+### 📤 7. Esportazione della Rosa (Excel, CSV & WhatsApp)
+Condividi subito la tua squadra o salvala nei tuoi archivi a fine asta:
+- 💬 **Copia per WhatsApp / Telegram**: Formatta istantaneamente la rosa con emoji divise per ruolo (🧤 Portieri, 🛡️ Difensori, ⚙️ Centrocampisti, ⚽ Attaccanti), prezzi pagati e riepilogo del budget.
+- 📊 **Esporta in Excel (`.xlsx`)**: Genera un foglio di calcolo con tutti i dati dei giocatori acquistati.
+- 📄 **Esporta in CSV (`.csv`)**: File universale UTF-8 BOM compatibile con qualsiasi software.
+- ⚡ **Accessibile Ovunque**: Esporta sia dal **Pannello fisso (Popup)** che direttamente dal **Widget fluttuante** sullo schermo con il pulsante dedicato `📤 Esporta Rosa`.
+
+---
+
 ## 📥 Da dove scaricare il Listone?
 
 L'estensione accetta i file `.xlsx` o `.csv` ufficiali del Fantacalcio (con colonne `R`, `RM`, `Nome`, `Squadra`, `Qt.A`).

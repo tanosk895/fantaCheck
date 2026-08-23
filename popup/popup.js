@@ -13,6 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnClearData = document.getElementById("btnClearData");
   const previewSection = document.getElementById("previewSection");
   const previewBody = document.getElementById("previewBody");
+  const btnExportWhatsApp = document.getElementById("btnExportWhatsApp");
+  const btnExportExcel = document.getElementById("btnExportExcel");
+  const btnExportCSV = document.getElementById("btnExportCSV");
+  const exportToast = document.getElementById("exportToast");
+
+  let toastTimer = null;
 
   let widgetSettings = {
     fontSize: 'medium',
@@ -52,6 +58,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.files && e.target.files.length > 0) {
       handleFile(e.target.files[0]);
     }
+  });
+
+  // Gestione apertura sicura link esterni nel popup di Chrome
+  document.querySelectorAll('a[href^="http"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      chrome.tabs.create({ url: link.href });
+    });
   });
 
   // Toggle Widget Visibility
@@ -176,6 +191,47 @@ document.addEventListener("DOMContentLoaded", () => {
   btnDownloadSample.addEventListener('click', () => {
     downloadSampleExcel();
   });
+
+  // Esportazione Rosa
+  if (btnExportWhatsApp) {
+    btnExportWhatsApp.addEventListener('click', () => {
+      chrome.storage.local.get(["playersData", "widgetSettings"], (data) => {
+        const players = data.playersData || [];
+        const takenPlayers = players.filter(p => p.taken);
+        exportWhatsApp(takenPlayers, data.widgetSettings || widgetSettings, showToast);
+      });
+    });
+  }
+
+  if (btnExportExcel) {
+    btnExportExcel.addEventListener('click', () => {
+      chrome.storage.local.get(["playersData", "widgetSettings"], (data) => {
+        const players = data.playersData || [];
+        const takenPlayers = players.filter(p => p.taken);
+        exportExcel(takenPlayers, data.widgetSettings || widgetSettings);
+      });
+    });
+  }
+
+  if (btnExportCSV) {
+    btnExportCSV.addEventListener('click', () => {
+      chrome.storage.local.get(["playersData", "widgetSettings"], (data) => {
+        const players = data.playersData || [];
+        const takenPlayers = players.filter(p => p.taken);
+        exportCSV(takenPlayers, data.widgetSettings || widgetSettings);
+      });
+    });
+  }
+
+  function showToast(msg = "✅ Rosa copiata negli appunti!") {
+    if (!exportToast) return;
+    exportToast.textContent = msg;
+    exportToast.style.display = "block";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      exportToast.style.display = "none";
+    }, 2600);
+  }
 
   // Caricamento dello stato salvato
   function loadStorageState() {
@@ -399,5 +455,152 @@ document.addEventListener("DOMContentLoaded", () => {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Fantacalcio");
     XLSX.writeFile(workbook, "listone_fantacalcio_esempio.xlsx");
+  }
+
+  // ─── Funzioni di Esportazione Rosa ──────────────────────────────────────────
+
+  function generateWhatsAppText(takenPlayers, settings) {
+    if (!takenPlayers || takenPlayers.length === 0) return "";
+
+    const roleOrder = ['P', 'D', 'C', 'A'];
+    const roleNames = {
+      P: '🧤 PORTIERI',
+      D: '🛡️ DIFENSORI',
+      C: '⚙️ CENTROCAMPISTI',
+      A: '⚽ ATTACCANTI'
+    };
+
+    const isBudgetOn = settings && settings.enableBudget === true;
+    const initialBudget = (settings && settings.budget) || 500;
+    const totalSpent = takenPlayers.reduce((sum, p) => sum + (parseInt(p.price) || 0), 0);
+    const remaining = initialBudget - totalSpent;
+
+    let text = `🏆 *LA MIA ROSA - FANTACALCIO* 🏆\n`;
+    text += `👥 Giocatori acquistati: ${takenPlayers.length}\n`;
+    if (isBudgetOn) {
+      text += `💰 Budget: ${initialBudget} cr | 💸 Spesi: ${totalSpent} cr | 🟢 Rimanenti: ${remaining} cr\n`;
+    }
+    text += `────────────────────\n`;
+
+    roleOrder.forEach(r => {
+      const playersInRole = takenPlayers.filter(p => p.ruolo === r);
+      if (playersInRole.length > 0) {
+        text += `\n${roleNames[r]} (${playersInRole.length}):\n`;
+        playersInRole.forEach(p => {
+          const rmText = p.rm ? ` [${p.rm}]` : '';
+          const priceText = isBudgetOn && p.price ? ` - *${p.price} cr*` : ` - (Qt. ${p.quotazione || 1})`;
+          text += `• *${p.nome}* (${p.squadra})${rmText}${priceText}\n`;
+        });
+      }
+    });
+
+    text += `\n────────────────────\n`;
+    text += `⚡ _Generato con FantaCheck_`;
+    return text;
+  }
+
+  function exportWhatsApp(takenPlayers, settings, showToastCallback) {
+    if (!takenPlayers || takenPlayers.length === 0) {
+      alert("Nessun calciatore preso trovato nella rosa!\nSeleziona 'PRENDI' sui tuoi calciatori per poter copiare la rosa.");
+      return;
+    }
+
+    const text = generateWhatsAppText(takenPlayers, settings);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (showToastCallback) showToastCallback("✅ Rosa copiata negli appunti per WhatsApp!");
+      }).catch(() => {
+        fallbackCopy(text, showToastCallback);
+      });
+    } else {
+      fallbackCopy(text, showToastCallback);
+    }
+  }
+
+  function fallbackCopy(text, showToastCallback) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      if (showToastCallback) showToastCallback("✅ Rosa copiata negli appunti per WhatsApp!");
+    } catch (e) {
+      alert("Impossibile copiare automaticamente. Ecco il testo:\n\n" + text);
+    }
+    document.body.removeChild(textarea);
+  }
+
+  function exportExcel(takenPlayers, settings) {
+    if (!takenPlayers || takenPlayers.length === 0) {
+      alert("Nessun calciatore preso trovato nella rosa!\nSeleziona 'PRENDI' sui tuoi calciatori per poter esportare la rosa.");
+      return;
+    }
+
+    const roleOrder = { P: 1, D: 2, C: 3, A: 4 };
+    const sorted = [...takenPlayers].sort((a, b) => (roleOrder[a.ruolo] || 99) - (roleOrder[b.ruolo] || 99));
+
+    const isBudgetOn = settings && settings.enableBudget === true;
+    const exportData = sorted.map(p => {
+      const row = {
+        "Ruolo": p.ruolo,
+        "Ruolo Mantra": p.rm || "",
+        "Nome": p.nome,
+        "Squadra": p.squadra,
+        "Quotazione": p.quotazione || 1
+      };
+      if (isBudgetOn) {
+        row["Prezzo Pagato (cr)"] = parseInt(p.price) || 0;
+      }
+      return row;
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(exportData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "La Mia Rosa");
+    XLSX.writeFile(workbook, "la_mia_rosa_fantacalcio.xlsx");
+  }
+
+  function exportCSV(takenPlayers, settings) {
+    if (!takenPlayers || takenPlayers.length === 0) {
+      alert("Nessun calciatore preso trovato nella rosa!\nSeleziona 'PRENDI' sui tuoi calciatori per poter esportare la rosa.");
+      return;
+    }
+
+    const roleOrder = { P: 1, D: 2, C: 3, A: 4 };
+    const sorted = [...takenPlayers].sort((a, b) => (roleOrder[a.ruolo] || 99) - (roleOrder[b.ruolo] || 99));
+    const isBudgetOn = settings && settings.enableBudget === true;
+
+    const headers = ["Ruolo", "Ruolo Mantra", "Nome", "Squadra", "Quotazione"];
+    if (isBudgetOn) headers.push("Prezzo Pagato (cr)");
+
+    const csvRows = [headers.join(";")];
+
+    sorted.forEach(p => {
+      const row = [
+        `"${(p.ruolo || "").replace(/"/g, '""')}"`,
+        `"${(p.rm || "").replace(/"/g, '""')}"`,
+        `"${(p.nome || "").replace(/"/g, '""')}"`,
+        `"${(p.squadra || "").replace(/"/g, '""')}"`,
+        p.quotazione || 1
+      ];
+      if (isBudgetOn) {
+        row.push(parseInt(p.price) || 0);
+      }
+      csvRows.push(row.join(";"));
+    });
+
+    const csvContent = "\uFEFF" + csvRows.join("\r\n"); // UTF-8 BOM per compatibilità con Excel
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "la_mia_rosa_fantacalcio.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 });
